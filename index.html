@@ -31,12 +31,11 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Glass Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 13, 0.85);
+      background: rgba(9, 9, 13, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -102,7 +101,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
-    /* Main Container */
     main {
       max-width: 1120px;
       margin: 0 auto;
@@ -114,7 +112,6 @@
       max-width: 1440px;
     }
 
-    /* Search Bar */
     .search-wrap {
       max-width: 720px;
       margin: 0 auto 16px;
@@ -174,7 +171,6 @@
       transform: scale(0.97);
     }
 
-    /* Category Chips */
     .chips {
       display: flex;
       gap: 8px;
@@ -207,7 +203,6 @@
       border-color: var(--text);
     }
 
-    /* Active Video Player Section */
     .player-section {
       display: none;
       margin-bottom: 28px;
@@ -283,7 +278,6 @@
       background: #252536;
     }
 
-    /* Section Headings */
     .section-header {
       display: flex;
       align-items: center;
@@ -302,7 +296,6 @@
       color: var(--muted);
     }
 
-    /* Results Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -370,7 +363,6 @@
       color: var(--muted);
     }
 
-    /* Watch History Strip */
     .history-wrap {
       margin-top: 34px;
       display: none;
@@ -526,14 +518,13 @@
   </header>
 
   <main id="main-container">
-    <!-- VIDEOS TAB -->
     <div id="videos-view">
       <div class="search-wrap">
         <div class="search-input-box">
           <input
             type="text"
             id="search-input"
-            placeholder="Search videos or paste a YouTube link..."
+            placeholder="Search videos or paste a YouTube / Shorts link..."
             oninput="toggleClearBtn()"
             onkeydown="if(event.key === 'Enter') runSearch()"
           />
@@ -551,7 +542,6 @@
         <button class="chip" onclick="selectCategory(this, 'funny videos')">Comedy</button>
       </div>
 
-      <!-- Video Player -->
       <section class="player-section" id="player-section">
         <div class="video-box">
           <iframe
@@ -573,14 +563,12 @@
         </div>
       </section>
 
-      <!-- Results Grid -->
       <div class="section-header">
         <h3 id="results-heading">Trending Now</h3>
         <span id="results-status">Loading...</span>
       </div>
       <div class="grid" id="results-grid"></div>
 
-      <!-- Recently Watched -->
       <div class="history-wrap" id="history-wrap">
         <div class="section-header">
           <h3>Recently Watched</h3>
@@ -590,13 +578,12 @@
       </div>
     </div>
 
-    <!-- SHORTS TAB -->
     <div id="shorts-view" class="shorts-view">
       <div class="shorts-top-bar">
         <input
           type="text"
           id="shorts-query"
-          placeholder="Shorts topic (e.g. gaming, football, clips)..."
+          placeholder="Shorts topic or paste a Shorts link..."
           onkeydown="if(event.key === 'Enter') fetchShorts()"
         />
         <button class="go-btn" onclick="fetchShorts()">Load</button>
@@ -625,10 +612,35 @@
 
   <script>
     const APIS = [
+      { type: "invidious", base: "https://inv.nadeko.net" },
+      { type: "invidious", base: "https://yewtu.be" },
+      { type: "invidious", base: "https://invidious.nerdvpn.de" },
+      { type: "invidious", base: "https://invidious.tiekoetter.com" },
+      { type: "invidious", base: "https://yt.artemislena.eu" },
+      { type: "invidious", base: "https://invidious.privacydev.net" },
+      { type: "invidious", base: "https://iv.melmac.space" },
+      { type: "invidious", base: "https://inv.tux.pizza" },
+      { type: "invidious", base: "https://invidious.protokolla.fi" },
+      { type: "invidious", base: "https://invidious.private.coffee" },
+      { type: "invidious", base: "https://yt.drgnz.club" },
+      { type: "invidious", base: "https://invidious.jing.rocks" },
+      { type: "invidious", base: "https://invidious.reallyaweso.me" },
+      { type: "invidious", base: "https://invidious.materialio.us" },
       { type: "piped", base: "https://pipedapi.kavin.rocks" },
       { type: "piped", base: "https://pipedapi.tokhmi.xyz" },
-      { type: "invidious", base: "https://inv.nadeko.net" },
-      { type: "invidious", base: "https://yewtu.be" }
+      { type: "piped", base: "https://pipedapi.leptons.xyz" },
+      { type: "piped", base: "https://api.piped.yt" },
+      { type: "piped", base: "https://pipedapi.drgns.space" },
+      { type: "piped", base: "https://api.piped.private.coffee" }
+    ];
+
+    // Real short-form clip IDs for fallback when live search APIs block requests
+    const FALLBACK_SHORTS = [
+      { id: "9bZkp7q19f0", title: "GANGNAM STYLE (Short Clip)", author: "officialpsy" },
+      { id: "kJQP7kiw5Fk", title: "Despacito (Short Clip)", author: "Luis Fonsi" },
+      { id: "RgKAFK5djSk", title: "See You Again (Short Clip)", author: "Wiz Khalifa" },
+      { id: "JGwWNGJdvx8", title: "Shape of You (Short Clip)", author: "Ed Sheeran" },
+      { id: "fJ9rUzIMcZQ", title: "Bohemian Rhapsody (Short Clip)", author: "Queen Official" }
     ];
 
     let currentVideo = null;
@@ -637,7 +649,6 @@
     let shortIdx = 0;
     let touchStartY = 0;
 
-    // Initial load
     window.addEventListener("DOMContentLoaded", () => {
       renderHistory();
       searchAndRender("trending videos", "Trending Now");
@@ -701,7 +712,7 @@
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
-    async function fetchSearch(query) {
+    async function fetchSearch(query, shortsOnly = false) {
       for (const api of APIS) {
         try {
           const url = api.type === "piped"
@@ -709,36 +720,56 @@
             : `${api.base}/api/v1/search?q=${encodeURIComponent(query)}&type=video`;
 
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
+          const t = setTimeout(() => ctrl.abort(), 3500);
           const res = await fetch(url, { signal: ctrl.signal });
           clearTimeout(t);
           if (!res.ok) continue;
 
           const data = await res.json();
-          if (api.type === "piped" && Array.isArray(data.items)) {
-            return data.items
+          if (api.type === "piped" && Array.isArray(data.items) && data.items.length > 0) {
+            let mapped = data.items
               .filter(i => i.url && i.url.includes("v="))
               .map(i => {
                 const id = i.url.split("v=")[1].substring(0, 11);
+                const secs = Number(i.duration || 0);
+                const isShort = i.url.includes("/shorts/") || (secs > 0 && secs <= 65);
                 return {
                   id,
                   title: i.title,
                   author: i.uploaderName || "Creator",
-                  duration: formatDuration(i.duration),
+                  secs,
+                  isShort,
+                  duration: formatDuration(secs),
                   thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
                 };
               });
+            if (shortsOnly) {
+              const onlyS = mapped.filter(x => x.isShort);
+              if (onlyS.length > 0) mapped = onlyS;
+            }
+            if (mapped.length > 0) return mapped;
           }
-          if (api.type === "invidious" && Array.isArray(data)) {
-            return data
+          if (api.type === "invidious" && Array.isArray(data) && data.length > 0) {
+            let mapped = data
               .filter(i => i.videoId)
-              .map(i => ({
-                id: i.videoId,
-                title: i.title,
-                author: i.author || "Creator",
-                duration: formatDuration(i.lengthSeconds),
-                thumb: `https://i.ytimg.com/vi/${i.videoId}/hqdefault.jpg`
-              }));
+              .map(i => {
+                const secs = Number(i.lengthSeconds || 0);
+                const isShort = secs > 0 && secs <= 65;
+                return {
+                  id: i.videoId,
+                  title: i.title,
+                  author: i.author || "Creator",
+                  secs,
+                  isShort,
+                  duration: formatDuration(secs),
+                  thumb: `https://i.ytimg.com/vi/${i.videoId}/hqdefault.jpg`
+                };
+              });
+            if (shortsOnly) {
+              const onlyS = mapped.filter(x => x.isShort);
+              if (onlyS.length > 0) mapped = onlyS;
+            }
+            if (mapped.length > 0) return mapped;
           }
         } catch (e) {}
       }
@@ -751,6 +782,13 @@
 
       const directId = extractId(q);
       if (directId) {
+        if (q.includes("/shorts/")) {
+          setTab("shorts");
+          shortsQueue = [{ id: directId, title: "YouTube Short", author: "YouTube" }, ...FALLBACK_SHORTS];
+          shortIdx = 0;
+          showShort();
+          return;
+        }
         openPlayer({
           id: directId,
           title: "Direct Video",
@@ -771,9 +809,9 @@
       status.textContent = "Searching...";
       grid.innerHTML = "";
 
-      const items = await fetchSearch(query);
+      const items = await fetchSearch(query, false);
       if (items.length === 0) {
-        status.textContent = "No results returned — paste any YouTube link above to watch directly.";
+        status.textContent = "Live search mirrors are blocked right now — paste any YouTube link or ID above to play.";
         return;
       }
 
@@ -842,7 +880,6 @@
       currentVideo = null;
     }
 
-    /* Watch History */
     function saveHistory(item) {
       let list = JSON.parse(localStorage.getItem("nova_history") || "[]");
       list = list.filter(x => x.id !== item.id);
@@ -870,17 +907,22 @@
       renderHistory();
     }
 
-    /* Shorts Feed + Touch Swipe */
     async function fetchShorts() {
-      const topic = document.getElementById("shorts-query").value.trim() || "viral";
+      const raw = document.getElementById("shorts-query").value.trim();
+      const directId = extractId(raw);
+      if (directId) {
+        shortsQueue = [{ id: directId, title: "Loaded Short", author: "YouTube" }, ...FALLBACK_SHORTS];
+        shortIdx = 0;
+        showShort();
+        return;
+      }
+
+      const topic = raw || "viral shorts";
       document.getElementById("short-title").textContent = "Loading Shorts...";
       document.getElementById("short-meta").textContent = "";
 
-      const res = await fetchSearch(`${topic} #shorts`);
-      shortsQueue = res.length > 0 ? res : [
-        { id: "aqz-KE-bpKQ", title: "Big Buck Bunny", author: "Blender" },
-        { id: "jNQXAC9IVRw", title: "Me at the zoo", author: "jawed" }
-      ];
+      const res = await fetchSearch(`${topic} shorts`, true);
+      shortsQueue = res.length > 0 ? res : FALLBACK_SHORTS;
       shortIdx = 0;
       showShort();
     }
