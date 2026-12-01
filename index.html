@@ -3,421 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NovaStream</title>
+  <title>YouTube</title>
   <style>
     :root {
-      --bg: #09090d;
-      --surface: #12121a;
-      --surface-hover: #1a1a26;
-      --border: #222232;
-      --text: #f4f4f8;
-      --muted: #8e8ea3;
-      --accent: #ff2e4c;
-      --accent-glow: rgba(255, 46, 76, 0.35);
-      --secondary: #6c5ce7;
+      --yt-bg: #0f0f0f;
+      --yt-surface: #181818;
+      --yt-chip: #272727;
+      --yt-chip-hover: #3f3f3f;
+      --yt-border: #303030;
+      --yt-text: #f1f1f1;
+      --yt-muted: #aaaaaa;
+      --yt-red: #ff0033;
+      --yt-blue: #3ea6ff;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--yt-bg);
+      color: var(--yt-text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
+    /* Top Masthead */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(9, 9, 13, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      z-index: 50;
+      height: 56px;
+      background-color: rgba(15, 15, 15, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .brand {
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.4px;
-      cursor: pointer;
+      gap: 14px;
       flex-shrink: 0;
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--secondary));
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--yt-text);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    .brand-icon svg {
-      width: 14px;
-      height: 14px;
-      fill: #fff;
-      margin-left: 2px;
-    }
-
-    .nav-pills {
-      display: flex;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .nav-pills button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 9px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-size: 1.15rem;
     }
 
-    .nav-pills button.active {
-      background: var(--surface-hover);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    .icon-btn:hover {
+      background: var(--yt-chip);
     }
 
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 80px;
-      transition: max-width 0.25s ease;
-    }
-
-    main.theater {
-      max-width: 1440px;
-    }
-
-    .launcher-wrap {
-      max-width: 760px;
-      margin: 0 auto 22px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .input-box {
-      flex: 1;
-      min-width: 240px;
+    .yt-logo {
       display: flex;
       align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .yt-badge {
+      width: 30px;
+      height: 21px;
+      background: var(--yt-red);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: #fff;
+      margin-left: 1px;
+    }
+
+    .yt-wordmark {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: #fff;
+    }
+
+    /* Center Search Pill */
+    .search-center {
+      flex: 1;
+      max-width: 620px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      background: #121212;
+      border: 1px solid var(--yt-border);
+      border-right: none;
+      border-radius: 40px 0 0 40px;
       padding: 0 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .input-box:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 46, 76, 0.15);
+    .search-pill:focus-within {
+      border-color: #1c62b9;
     }
 
-    .input-box input {
+    .search-pill input {
       width: 100%;
       background: transparent;
       border: none;
-      color: var(--text);
-      padding: 12px 6px;
-      font-size: 0.95rem;
+      color: var(--yt-text);
+      font-size: 0.96rem;
       outline: none;
     }
 
-    .clear-btn {
+    .clear-x {
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 1.05rem;
+      color: var(--yt-muted);
+      font-size: 1rem;
       cursor: pointer;
       display: none;
       padding: 4px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-weight: 700;
-      font-size: 0.92rem;
+    .search-submit {
+      width: 62px;
+      height: 40px;
+      background: #222222;
+      border: 1px solid var(--yt-border);
+      border-radius: 0 40px 40px 0;
+      color: var(--yt-text);
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-    }
-
-    .btn-primary:active, .btn-secondary:active {
-      transform: scale(0.97);
-    }
-
-    .toast {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #b8afff;
-      margin: -12px auto 18px;
-      min-height: 20px;
-    }
-
-    .player-section {
-      display: none;
-      margin-bottom: 30px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .player-section.visible {
-      display: block;
-    }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .player-bar {
-      padding: 16px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: center;
     }
 
-    .player-meta {
-      flex: 1;
-      min-width: 220px;
+    .search-submit:hover {
+      background: #2c2c2c;
     }
 
-    .player-meta h2 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 4px;
+    .search-submit svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--yt-text);
     }
 
-    .player-meta p {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .player-actions {
+    .header-right {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .action-btn {
-      background: var(--surface-hover);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
+    .api-pill-btn {
+      background: var(--yt-chip);
+      border: none;
+      color: var(--yt-text);
+      padding: 7px 12px;
+      border-radius: 18px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .api-pill-btn:hover {
+      background: var(--yt-chip-hover);
+    }
+
+    /* App Layout */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* Left Sidebar */
+    aside.sidebar {
+      width: 210px;
+      padding: 12px 10px;
+      flex-shrink: 0;
+      border-right: 1px solid #1f1f1f;
+    }
+
+    aside.sidebar.collapsed {
+      width: 72px;
+      padding: 12px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      color: var(--yt-text);
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--yt-chip);
+    }
+
+    .nav-item.active {
+      background: var(--yt-chip);
       font-weight: 600;
+    }
+
+    aside.sidebar.collapsed .nav-item {
+      flex-direction: column;
+      gap: 5px;
+      padding: 14px 4px;
+      font-size: 0.68rem;
+      text-align: center;
+    }
+
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Area */
+    .content-area {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 20px 70px;
+    }
+
+    /* Category Chips */
+    .chips-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .yt-chip {
+      background: var(--yt-chip);
+      color: var(--yt-text);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s;
     }
 
-    .action-btn:hover {
-      background: #252536;
+    .yt-chip:hover {
+      background: var(--yt-chip-hover);
     }
 
-    .action-btn.saved {
-      border-color: var(--secondary);
-      color: #b8afff;
+    .yt-chip.active {
+      background: #f1f1f1;
+      color: #0f0f0f;
+      font-weight: 600;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .status-line {
+      font-size: 0.84rem;
+      color: var(--yt-muted);
       margin-bottom: 14px;
     }
 
-    .section-header h3 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .section-header span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .grid {
+    /* Home Video Grid */
+    .yt-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px 16px;
     }
 
-    .card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .yt-card {
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #3a3a52;
-    }
-
-    .thumb-wrap {
+    .yt-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #050508;
+      background: #1c1c1c;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      transition: border-radius 0.2s;
     }
 
-    .thumb-wrap img {
+    .yt-card:hover .yt-thumb {
+      border-radius: 4px;
+    }
+
+    .yt-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .type-badge {
+    .yt-duration {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(0, 0, 0, 0.82);
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.85);
       color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
 
-    .remove-card-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 28px;
-      height: 28px;
+    .yt-meta-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .yt-avatar {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: rgba(9, 9, 13, 0.82);
-      border: 1px solid var(--border);
+      background: #2e2e2e;
       color: #fff;
-      font-size: 0.8rem;
-      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .remove-card-btn:hover {
-      background: var(--accent);
+    .yt-text-col {
+      flex: 1;
+      min-width: 0;
     }
 
-    .card-body {
-      padding: 13px 14px;
-    }
-
-    .card-title {
-      font-size: 0.94rem;
+    .yt-title {
+      font-size: 0.96rem;
       font-weight: 600;
       line-height: 1.35;
-      margin-bottom: 5px;
+      color: var(--yt-text);
+      margin-bottom: 4px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .card-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .yt-sub {
+      font-size: 0.82rem;
+      color: var(--yt-muted);
+      line-height: 1.35;
     }
 
+    /* Watch Layout (YouTube Theater/Watch Columns) */
+    .watch-layout {
+      display: none;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .watch-layout.active {
+      display: flex;
+    }
+
+    .watch-primary {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .watch-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .watch-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .watch-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 14px 0 12px;
+      line-height: 1.35;
+    }
+
+    .watch-channel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--yt-border);
+    }
+
+    .watch-channel-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .watch-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-action {
+      background: var(--yt-chip);
+      border: none;
+      color: var(--yt-text);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-action:hover {
+      background: var(--yt-chip-hover);
+    }
+
+    .watch-secondary {
+      width: 360px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compact-card {
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .compact-thumb {
+      width: 160px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1c1c1c;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .compact-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .compact-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .compact-info h4 {
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .compact-info p {
+      font-size: 0.76rem;
+      color: var(--yt-muted);
+    }
+
+    /* Shorts View */
     .shorts-view {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      padding-top: 6px;
     }
 
     .shorts-view.active {
       display: flex;
     }
 
-    .shorts-bar {
+    .shorts-search-row {
       display: flex;
       gap: 8px;
       width: 100%;
-      max-width: 420px;
+      max-width: 390px;
     }
 
-    .shorts-bar input {
+    .shorts-search-row input {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
+      background: #121212;
+      border: 1px solid var(--yt-border);
+      color: var(--yt-text);
+      padding: 9px 14px;
+      border-radius: 20px;
       font-size: 0.9rem;
       outline: none;
     }
@@ -426,518 +548,171 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      width: 100%;
-      max-width: 440px;
-      justify-content: center;
     }
 
-    .short-card {
+    .short-box {
       position: relative;
-      width: 100%;
-      max-width: 350px;
-      height: 70vh;
+      width: 340px;
+      max-width: 88vw;
+      height: 74vh;
       max-height: 620px;
       min-height: 450px;
       background: #000;
-      border-radius: 22px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
     }
 
-    .short-card iframe {
+    .short-box iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
 
-    .short-placeholder {
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .short-overlay {
+    .short-caption {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 28px 16px 16px;
-      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
+      padding: 28px 14px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
       pointer-events: none;
     }
 
-    .short-overlay h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .short-caption h4 {
+      font-size: 0.92rem;
+      margin-bottom: 3px;
     }
 
-    .short-overlay p {
-      font-size: 0.8rem;
-      color: #d0d0dc;
+    .short-caption p {
+      font-size: 0.78rem;
+      color: #ccc;
     }
 
-    .shorts-side-nav {
+    .shorts-arrows {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .circle-btn {
-      width: 46px;
-      height: 46px;
+    .arrow-circle {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 1.15rem;
-      font-weight: 700;
+      background: var(--yt-chip);
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
       cursor: pointer;
-      display: flex;
+    }
+
+    .arrow-circle:hover {
+      background: var(--yt-chip-hover);
+    }
+
+    /* API Key Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 100;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, transform 0.1s;
+      padding: 16px;
     }
 
-    .circle-btn:hover {
-      background: var(--surface-hover);
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    @media (max-width: 520px) {
+    .modal-box {
+      background: #212121;
+      border: 1px solid var(--yt-border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .modal-box p {
+      font-size: 0.84rem;
+      color: var(--yt-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      background: #121212;
+      border: 1px solid var(--yt-border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .watch-layout.active {
+        flex-direction: column;
+      }
+      .watch-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      aside.sidebar {
+        display: none;
+      }
+      .content-area {
+        padding: 10px 12px 70px;
+      }
       .shorts-stage {
         flex-direction: column;
       }
-      .shorts-side-nav {
+      .shorts-arrows {
         flex-direction: row;
-        width: 100%;
-        max-width: 350px;
-      }
-      .circle-btn {
-        flex: 1;
-        border-radius: 12px;
-        height: 44px;
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- MASTHEAD -->
   <header>
-    <div class="brand" onclick="setTab('videos')">
-      <div class="brand-icon">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <div class="header-left">
+      <button class="icon-btn" onclick="toggleSidebar()" title="Menu">☰</button>
+      <div class="yt-logo" onclick="goHome()">
+        <div class="yt-badge">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span class="yt-wordmark">YouTube</span>
       </div>
-      <span>NovaStream</span>
     </div>
 
-    <div class="nav-pills">
-      <button id="btn-videos" class="active" onclick="setTab('videos')">Videos</button>
-      <button id="btn-shorts" onclick="setTab('shorts')">Shorts</button>
-    </div>
-  </header>
-
-  <main id="main-container">
-    <div id="videos-view">
-      <div class="launcher-wrap">
-        <div class="input-box">
-          <input
-            type="text"
-            id="link-input"
-            placeholder="Paste a YouTube link, Shorts link, or 11-char Video ID..."
-            oninput="toggleClearBtn()"
-            onkeydown="if(event.key === 'Enter') handleLaunch(false)"
-          />
-          <button class="clear-btn" id="clear-btn" onclick="clearInput()">✕</button>
-        </div>
-        <button class="btn-primary" onclick="handleLaunch(false)">Play</button>
-        <button class="btn-secondary" onclick="handleLaunch(true)">+ Save</button>
-      </div>
-      <div class="toast" id="toast-msg"></div>
-
-      <section class="player-section" id="player-section">
-        <div class="video-box">
-          <iframe
-            id="main-iframe"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="player-bar">
-          <div class="player-meta">
-            <h2 id="player-title">Video Title</h2>
-            <p id="player-author">Channel Name</p>
-          </div>
-          <div class="player-actions">
-            <button class="action-btn" id="save-current-btn" onclick="toggleSaveCurrent()">+ Save to Queue</button>
-            <button class="action-btn" onclick="switchEmbedDomain()">Switch Player</button>
-            <button class="action-btn" onclick="toggleTheater()">Theater Mode</button>
-            <button class="action-btn" onclick="closePlayer()">Close</button>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-header">
-        <h3>Saved Videos & Shorts</h3>
-        <span id="saved-count">0 items</span>
-      </div>
-      <div id="saved-container"></div>
-    </div>
-
-    <div id="shorts-view" class="shorts-view">
-      <div class="shorts-bar">
+    <div class="search-center">
+      <div class="search-pill">
         <input
           type="text"
-          id="shorts-input"
-          placeholder="Paste a YouTube Shorts link or Video ID..."
-          onkeydown="if(event.key === 'Enter') addShortFromInput()"
+          id="search-input"
+          placeholder="Search or paste YouTube link"
+          oninput="toggleClear()"
+          onkeydown="if(event.key === 'Enter') executeSearch()"
         />
-        <button class="btn-primary" onclick="addShortFromInput()">Add</button>
+        <button class="clear-x" id="clear-x" onclick="clearSearchInput()">✕</button>
       </div>
-
-      <div class="shorts-stage">
-        <div class="short-card" id="short-card">
-          <div class="short-placeholder" id="short-placeholder">
-            No Shorts in your queue yet.<br />Paste any YouTube Shorts URL above to play and save it here.
-          </div>
-          <iframe
-            id="shorts-iframe"
-            style="display:none;"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="short-overlay" id="short-overlay" style="display:none;">
-            <h4 id="short-title">Short</h4>
-            <p id="short-meta">1 / 1</p>
-          </div>
-        </div>
-
-        <div class="shorts-side-nav">
-          <button class="circle-btn" onclick="stepShort(-1)" title="Previous Short">↑</button>
-          <button class="circle-btn" onclick="stepShort(1)" title="Next Short">↓</button>
-          <button class="circle-btn" onclick="removeCurrentShort()" title="Remove Short">✕</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const STORAGE_KEY = "novastream_saved_v3";
-    let currentVideo = null;
-    let useStandardEmbed = false;
-    let shortIdx = 0;
-    let touchStartY = 0;
-
-    window.addEventListener("DOMContentLoaded", () => {
-      renderSavedGrid();
-    });
-
-    function getSaved() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function setSaved(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      renderSavedGrid();
-      updateSaveButton();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast-msg");
-      el.textContent = msg;
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => { el.textContent = ""; }, 3500);
-    }
-
-    function extractVideo(raw) {
-      const s = raw.trim();
-      if (!s) return null;
-      const isShort = s.includes("/shorts/");
-      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) {
-        return { id: s, isShort: false };
-      }
-      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? { id: m[1], isShort } : null;
-    }
-
-    async function fetchVideoMeta(id) {
-      try {
-        const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
-        if (res.ok) {
-          const data = await res.json();
-          return { title: data.title, author: data.author_name };
-        }
-      } catch {}
-      return { title: `Video (${id})`, author: "YouTube" };
-    }
-
-    async function handleLaunch(saveOnly) {
-      const input = document.getElementById("link-input");
-      const parsed = extractVideo(input.value);
-      if (!parsed) {
-        showToast("Paste a valid YouTube URL, Shorts link, or 11-character Video ID.");
-        return;
-      }
-
-      const meta = await fetchVideoMeta(parsed.id);
-      const item = {
-        id: parsed.id,
-        title: meta.title,
-        author: meta.author,
-        isShort: parsed.isShort,
-        thumb: `https://i.ytimg.com/vi/${parsed.id}/hqdefault.jpg`
-      };
-
-      const existing = getSaved();
-      if (!existing.some(x => x.id === item.id)) {
-        setSaved([item, ...existing]);
-      }
-
-      input.value = "";
-      toggleClearBtn();
-
-      if (saveOnly) {
-        showToast(`Saved "${item.title}" to your queue.`);
-        return;
-      }
-
-      if (item.isShort) {
-        setTab("shorts");
-        const shorts = getShortsList();
-        const idx = shorts.findIndex(x => x.id === item.id);
-        shortIdx = idx >= 0 ? idx : 0;
-        renderShortPlayer();
-      } else {
-        openPlayer(item);
-      }
-    }
-
-    function openPlayer(item) {
-      currentVideo = item;
-      const section = document.getElementById("player-section");
-      const frame = document.getElementById("main-iframe");
-      const domain = useStandardEmbed ? "www.youtube.com" : "www.youtube-nocookie.com";
-
-      frame.src = `https://${domain}/embed/${item.id}?autoplay=1&rel=0`;
-      document.getElementById("player-title").textContent = item.title;
-      document.getElementById("player-author").textContent = item.author;
-      section.classList.add("visible");
-      updateSaveButton();
-      section.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function toggleSaveCurrent() {
-      if (!currentVideo) return;
-      const list = getSaved();
-      if (list.some(x => x.id === currentVideo.id)) {
-        setSaved(list.filter(x => x.id !== currentVideo.id));
-      } else {
-        setSaved([currentVideo, ...list]);
-      }
-    }
-
-    function updateSaveButton() {
-      const btn = document.getElementById("save-current-btn");
-      if (!currentVideo) return;
-      const saved = getSaved().some(x => x.id === currentVideo.id);
-      btn.textContent = saved ? "✓ Saved" : "+ Save to Queue";
-      btn.classList.toggle("saved", saved);
-    }
-
-    function switchEmbedDomain() {
-      if (!currentVideo) return;
-      useStandardEmbed = !useStandardEmbed;
-      openPlayer(currentVideo);
-    }
-
-    function toggleTheater() {
-      document.getElementById("main-container").classList.toggle("theater");
-    }
-
-    function closePlayer() {
-      document.getElementById("main-iframe").src = "";
-      document.getElementById("player-section").classList.remove("visible");
-      currentVideo = null;
-    }
-
-    function removeItem(id, e) {
-      e.stopPropagation();
-      setSaved(getSaved().filter(x => x.id !== id));
-    }
-
-    function renderSavedGrid() {
-      const list = getSaved();
-      const container = document.getElementById("saved-container");
-      document.getElementById("saved-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="empty-state">Your queue is empty.<br />Paste any YouTube or Shorts link above and tap <strong>Play</strong> or <strong>+ Save</strong> to build your personal list.</div>`;
-        return;
-      }
-
-      const grid = document.createElement("div");
-      grid.className = "grid";
-
-      list.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.onclick = () => {
-          if (item.isShort) {
-            setTab("shorts");
-            const shorts = getShortsList();
-            shortIdx = Math.max(0, shorts.findIndex(x => x.id === item.id));
-            renderShortPlayer();
-          } else {
-            openPlayer(item);
-          }
-        };
-        card.innerHTML = `
-          <div class="thumb-wrap">
-            <img src="${item.thumb}" alt="" loading="lazy" />
-            <span class="type-badge">${item.isShort ? "SHORT" : "VIDEO"}</span>
-            <button class="remove-card-btn" title="Remove">✕</button>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${esc(item.title)}</div>
-            <div class="card-sub">${esc(item.author)}</div>
-          </div>
-        `;
-        card.querySelector(".remove-card-btn").onclick = e => removeItem(item.id, e);
-        grid.appendChild(card);
-      });
-
-      container.innerHTML = "";
-      container.appendChild(grid);
-    }
-
-    function setTab(tab) {
-      const isShorts = tab === "shorts";
-      document.getElementById("videos-view").style.display = isShorts ? "none" : "block";
-      document.getElementById("shorts-view").classList.toggle("active", isShorts);
-      document.getElementById("btn-videos").classList.toggle("active", !isShorts);
-      document.getElementById("btn-shorts").classList.toggle("active", isShorts);
-
-      if (isShorts) {
-        document.getElementById("main-iframe").src = "";
-        renderShortPlayer();
-      } else {
-        document.getElementById("shorts-iframe").src = "";
-      }
-    }
-
-    function getShortsList() {
-      const all = getSaved();
-      const onlyShorts = all.filter(x => x.isShort);
-      return onlyShorts.length > 0 ? onlyShorts : all;
-    }
-
-    async function addShortFromInput() {
-      const input = document.getElementById("shorts-input");
-      const parsed = extractVideo(input.value);
-      if (!parsed) {
-        showToast("Paste a valid YouTube Shorts link or 11-character Video ID.");
-        return;
-      }
-
-      const meta = await fetchVideoMeta(parsed.id);
-      const item = {
-        id: parsed.id,
-        title: meta.title,
-        author: meta.author,
-        isShort: true,
-        thumb: `https://i.ytimg.com/vi/${parsed.id}/hqdefault.jpg`
-      };
-
-      const existing = getSaved().filter(x => x.id !== item.id);
-      setSaved([item, ...existing]);
-      input.value = "";
-      shortIdx = 0;
-      renderShortPlayer();
-    }
-
-    function renderShortPlayer() {
-      const list = getShortsList();
-      const frame = document.getElementById("shorts-iframe");
-      const placeholder = document.getElementById("short-placeholder");
-      const overlay = document.getElementById("short-overlay");
-
-      if (list.length === 0) {
-        frame.src = "";
-        frame.style.display = "none";
-        overlay.style.display = "none";
-        placeholder.style.display = "block";
-        return;
-      }
-
-      if (shortIdx >= list.length) shortIdx = 0;
-      const item = list[shortIdx];
-      const domain = useStandardEmbed ? "www.youtube.com" : "www.youtube-nocookie.com";
-
-      placeholder.style.display = "none";
-      frame.style.display = "block";
-      overlay.style.display = "block";
-      frame.src = `https://${domain}/embed/${item.id}?autoplay=1&loop=1&playlist=${item.id}&rel=0`;
-      document.getElementById("short-title").textContent = item.title;
-      document.getElementById("short-meta").textContent = `${item.author} • ${shortIdx + 1} / ${list.length}`;
-    }
-
-    function stepShort(dir) {
-      const list = getShortsList();
-      if (list.length === 0) return;
-      shortIdx = (shortIdx + dir + list.length) % list.length;
-      renderShortPlayer();
-    }
-
-    function removeCurrentShort() {
-      const list = getShortsList();
-      if (list.length === 0) return;
-      const target = list[shortIdx];
-      setSaved(getSaved().filter(x => x.id !== target.id));
-      renderShortPlayer();
-    }
-
-    function toggleClearBtn() {
-      const val = document.getElementById("link-input").value;
-      document.getElementById("clear-btn").style.display = val ? "block" : "none";
-    }
-
-    function clearInput() {
-      const input = document.getElementById("link-input");
-      input.value = "";
-      toggleClearBtn();
-      input.focus();
-    }
-
-    const shortCard = document.getElementById("short-card");
-    shortCard.addEventListener("touchstart", e => {
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-
-    shortCard.addEventListener("touchend", e => {
-      const diff = touchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(diff) > 45) stepShort(diff > 0 ? 1 : -1);
-    }, { passive: true });
-
-    window.addEventListener("keydown", e => {
-      if (!document.getElementById("shorts-view").classList.contains("active")) return;
-      if (e.key === "ArrowDown") stepShort(1);
-      if (e.key === "ArrowUp") stepShort(-1);
-    });
-
-    function esc(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-  </script>
-</body>
-</html>
+      <button class="search-submit" onclick="executeSearch()" title="Search">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5
