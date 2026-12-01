@@ -5,714 +5,535 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>YouTube</title>
   <style>
-    :root {
-      --yt-bg: #0f0f0f;
-      --yt-surface: #181818;
-      --yt-chip: #272727;
-      --yt-chip-hover: #3f3f3f;
-      --yt-border: #303030;
-      --yt-text: #f1f1f1;
-      --yt-muted: #aaaaaa;
-      --yt-red: #ff0033;
-      --yt-blue: #3ea6ff;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--yt-bg);
-      color: var(--yt-text);
+      background-color: #0f0f0f;
+      color: #f1f1f1;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
-    /* Top Masthead */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      height: 56px;
-      background-color: rgba(15, 15, 15, 0.96);
-      backdrop-filter: blur(10px);
-      padding: 0 16px;
+      background-color: #0f0f0f;
+      border-bottom: 1px solid #272727;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .header-left {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffffff;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--yt-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.15rem;
-    }
-
-    .icon-btn:hover {
-      background: var(--yt-chip);
-    }
-
-    .yt-logo {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .yt-badge {
-      width: 30px;
-      height: 21px;
-      background: var(--yt-red);
+    .yt-mark {
+      background-color: #ff0033;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .yt-badge svg {
-      width: 12px;
-      height: 12px;
-      fill: #fff;
-      margin-left: 1px;
-    }
-
-    .yt-wordmark {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.8px;
-      color: #fff;
-    }
-
-    /* Center Search Pill */
-    .search-center {
+    .search-form {
       flex: 1;
-      max-width: 620px;
+      max-width: 580px;
       display: flex;
       align-items: center;
     }
 
-    .search-pill {
+    .search-field {
       flex: 1;
-      display: flex;
-      align-items: center;
-      height: 40px;
-      background: #121212;
-      border: 1px solid var(--yt-border);
+      min-width: 0;
+      height: 38px;
+      background-color: #121212;
+      border: 1px solid #303030;
       border-right: none;
-      border-radius: 40px 0 0 40px;
+      border-radius: 20px 0 0 20px;
       padding: 0 14px;
-    }
-
-    .search-pill:focus-within {
-      border-color: #1c62b9;
-    }
-
-    .search-pill input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--yt-text);
-      font-size: 0.96rem;
+      color: #f1f1f1;
+      font-size: 0.95rem;
       outline: none;
     }
 
-    .clear-x {
-      background: none;
-      border: none;
-      color: var(--yt-muted);
+    .search-field:focus {
+      border-color: #3ea6ff;
+    }
+
+    .search-btn {
+      width: 54px;
+      height: 38px;
+      background-color: #272727;
+      border: 1px solid #303030;
+      border-radius: 0 20px 20px 0;
+      color: #f1f1f1;
       font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      display: none;
-      padding: 4px;
+      flex-shrink: 0;
     }
 
-    .search-submit {
-      width: 62px;
-      height: 40px;
-      background: #222222;
-      border: 1px solid var(--yt-border);
-      border-radius: 0 40px 40px 0;
-      color: var(--yt-text);
-      cursor: pointer;
+    .search-btn:hover {
+      background-color: #383838;
+    }
+
+    .top-tabs {
       display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-submit:hover {
-      background: #2c2c2c;
-    }
-
-    .search-submit svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--yt-text);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .api-pill-btn {
-      background: var(--yt-chip);
+    .tab-btn {
+      background-color: #272727;
+      color: #f1f1f1;
       border: none;
-      color: var(--yt-text);
+      border-radius: 16px;
       padding: 7px 12px;
-      border-radius: 18px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .api-pill-btn:hover {
-      background: var(--yt-chip-hover);
-    }
-
-    /* App Layout */
-    .app-shell {
-      display: flex;
-      min-height: calc(100vh - 56px);
-    }
-
-    /* Left Sidebar */
-    aside.sidebar {
-      width: 210px;
-      padding: 12px 10px;
-      flex-shrink: 0;
-      border-right: 1px solid #1f1f1f;
-    }
-
-    aside.sidebar.collapsed {
-      width: 72px;
-      padding: 12px 6px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      color: var(--yt-text);
-      font-size: 0.9rem;
-      font-weight: 400;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      width: 100%;
-      text-align: left;
-    }
-
-    .nav-item:hover {
-      background: var(--yt-chip);
-    }
-
-    .nav-item.active {
-      background: var(--yt-chip);
+      font-size: 0.82rem;
       font-weight: 600;
+      cursor: pointer;
     }
 
-    aside.sidebar.collapsed .nav-item {
-      flex-direction: column;
-      gap: 5px;
-      padding: 14px 4px;
-      font-size: 0.68rem;
-      text-align: center;
+    .tab-btn.active {
+      background-color: #f1f1f1;
+      color: #0f0f0f;
     }
 
-    .nav-icon {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-      flex-shrink: 0;
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 14px 70px;
     }
 
-    /* Main Content Area */
-    .content-area {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 20px 70px;
-    }
-
-    /* Category Chips */
-    .chips-bar {
+    .chips {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
-      padding-bottom: 14px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .chips-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .yt-chip {
-      background: var(--yt-chip);
-      color: var(--yt-text);
+    .chip {
+      background-color: #272727;
+      color: #f1f1f1;
       border: none;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.86rem;
+      padding: 6px 12px;
+      font-size: 0.84rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.15s;
     }
 
-    .yt-chip:hover {
-      background: var(--yt-chip-hover);
-    }
-
-    .yt-chip.active {
-      background: #f1f1f1;
+    .chip.active {
+      background-color: #f1f1f1;
       color: #0f0f0f;
       font-weight: 600;
     }
 
-    .status-line {
-      font-size: 0.84rem;
-      color: var(--yt-muted);
+    .status {
+      font-size: 0.85rem;
+      color: #aaaaaa;
       margin-bottom: 14px;
     }
 
-    /* Home Video Grid */
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px 16px;
+    .player-panel {
+      display: none;
+      background-color: #181818;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
     }
 
-    .yt-card {
+    .player-panel.active {
+      display: block;
+    }
+
+    .player-ratio {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+    }
+
+    .player-ratio iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .player-info {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .player-author {
+      font-size: 0.84rem;
+      color: #aaaaaa;
+    }
+
+    .small-btn {
+      background-color: #272727;
+      color: #f1f1f1;
+      border: none;
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .yt-thumb {
-      position: relative;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px 14px;
+    }
+
+    .card {
+      cursor: pointer;
+    }
+
+    .thumb {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #1c1c1c;
-      border-radius: 12px;
+      background-color: #1c1c1c;
+      border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 10px;
-      transition: border-radius 0.2s;
+      margin-bottom: 8px;
     }
 
-    .yt-card:hover .yt-thumb {
-      border-radius: 4px;
-    }
-
-    .yt-thumb img {
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .yt-duration {
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: rgba(0, 0, 0, 0.85);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .yt-meta-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .yt-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #2e2e2e;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .yt-text-col {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .yt-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--yt-text);
-      margin-bottom: 4px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .yt-sub {
-      font-size: 0.82rem;
-      color: var(--yt-muted);
-      line-height: 1.35;
-    }
-
-    /* Watch Layout (YouTube Theater/Watch Columns) */
-    .watch-layout {
-      display: none;
-      gap: 24px;
-      align-items: flex-start;
-    }
-
-    .watch-layout.active {
-      display: flex;
-    }
-
-    .watch-primary {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .watch-player-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .watch-player-frame iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .watch-title {
-      font-size: 1.22rem;
-      font-weight: 700;
-      margin: 14px 0 12px;
-      line-height: 1.35;
-    }
-
-    .watch-channel-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--yt-border);
-    }
-
-    .watch-channel-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .watch-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-action {
-      background: var(--yt-chip);
-      border: none;
-      color: var(--yt-text);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-action:hover {
-      background: var(--yt-chip-hover);
-    }
-
-    .watch-secondary {
-      width: 360px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .compact-card {
-      display: flex;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .compact-thumb {
-      width: 160px;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #1c1c1c;
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .compact-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .compact-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .compact-info h4 {
-      font-size: 0.86rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 4px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .compact-info p {
-      font-size: 0.76rem;
-      color: var(--yt-muted);
-    }
-
-    /* Shorts View */
-    .shorts-view {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding-top: 6px;
-    }
-
-    .shorts-view.active {
-      display: flex;
-    }
-
-    .shorts-search-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      max-width: 390px;
-    }
-
-    .shorts-search-row input {
-      flex: 1;
-      background: #121212;
-      border: 1px solid var(--yt-border);
-      color: var(--yt-text);
-      padding: 9px 14px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .shorts-stage {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .short-box {
-      position: relative;
-      width: 340px;
-      max-width: 88vw;
-      height: 74vh;
-      max-height: 620px;
-      min-height: 450px;
-      background: #000;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
-    }
-
-    .short-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .short-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 28px 14px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-      pointer-events: none;
-    }
-
-    .short-caption h4 {
+    .card-title {
       font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.35;
       margin-bottom: 3px;
     }
 
-    .short-caption p {
-      font-size: 0.78rem;
-      color: #ccc;
+    .card-sub {
+      font-size: 0.8rem;
+      color: #aaaaaa;
     }
 
-    .shorts-arrows {
-      display: flex;
+    .shorts-panel {
+      display: none;
       flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
 
-    .arrow-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--yt-chip);
-      border: none;
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .arrow-circle:hover {
-      background: var(--yt-chip-hover);
-    }
-
-    /* API Key Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
+    .shorts-panel.active {
       display: flex;
     }
 
-    .modal-box {
-      background: #212121;
-      border: 1px solid var(--yt-border);
+    .short-frame {
+      width: 330px;
+      max-width: 90vw;
+      height: 70vh;
+      max-height: 600px;
+      min-height: 420px;
+      background-color: #000000;
       border-radius: 14px;
-      max-width: 440px;
+      overflow: hidden;
+    }
+
+    .short-frame iframe {
       width: 100%;
-      padding: 20px;
+      height: 100%;
+      border: none;
     }
 
-    .modal-box h3 {
-      margin-bottom: 8px;
-      font-size: 1.05rem;
-    }
-
-    .modal-box p {
-      font-size: 0.84rem;
-      color: var(--yt-muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    .modal-box input {
-      width: 100%;
-      background: #121212;
-      border: 1px solid var(--yt-border);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    .modal-btns {
+    .short-controls {
       display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    @media (max-width: 960px) {
-      .watch-layout.active {
-        flex-direction: column;
-      }
-      .watch-secondary {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 680px) {
-      aside.sidebar {
-        display: none;
-      }
-      .content-area {
-        padding: 10px 12px 70px;
-      }
-      .shorts-stage {
-        flex-direction: column;
-      }
-      .shorts-arrows {
-        flex-direction: row;
-      }
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-
-  <!-- MASTHEAD -->
   <header>
-    <div class="header-left">
-      <button class="icon-btn" onclick="toggleSidebar()" title="Menu">☰</button>
-      <div class="yt-logo" onclick="goHome()">
-        <div class="yt-badge">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <span class="yt-wordmark">YouTube</span>
-      </div>
+    <div class="brand" onclick="switchMode('videos')">
+      <span class="yt-mark">▶</span>
+      <span>YouTube</span>
     </div>
 
-    <div class="search-center">
-      <div class="search-pill">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Search or paste YouTube link"
-          oninput="toggleClear()"
-          onkeydown="if(event.key === 'Enter') executeSearch()"
-        />
-        <button class="clear-x" id="clear-x" onclick="clearSearchInput()">✕</button>
+    <div class="search-form">
+      <input
+        type="text"
+        id="q"
+        class="search-field"
+        placeholder="Search or paste link"
+        onkeydown="if(event.key==='Enter') doSearch()"
+      />
+      <button type="button" id="search-submit-btn" class="search-btn" onclick="doSearch()">🔍</button>
+    </div>
+
+    <div class="top-tabs">
+      <button type="button" id="btn-v" class="tab-btn active" onclick="switchMode('videos')">Videos</button>
+      <button type="button" id="btn-s" class="tab-btn" onclick="switchMode('shorts')">Shorts</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="videos-mode">
+      <div class="chips">
+        <button type="button" class="chip active" onclick="quickTopic(this, 'trending')">Trending</button>
+        <button type="button" class="chip" onclick="quickTopic(this, 'gaming')">Gaming</button>
+        <button type="button" class="chip" onclick="quickTopic(this, 'music')">Music</button>
+        <button type="button" class="chip" onclick="quickTopic(this, 'sports')">Sports</button>
+        <button type="button" class="chip" onclick="quickTopic(this, 'comedy')">Comedy</button>
       </div>
-      <button class="search-submit" onclick="executeSearch()" title="Search">
-        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5
+
+      <section id="player-panel" class="player-panel">
+        <div class="player-ratio">
+          <iframe
+            id="player-frame"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="player-info">
+          <div>
+            <div id="p-title" class="player-title">Video</div>
+            <div id="p-author" class="player-author">Channel</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="small-btn" onclick="toggleHost()">Switch Embed</button>
+            <button type="button" class="small-btn" onclick="closePlayer()">Close</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="status" class="status">Loading...</div>
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <div id="shorts-mode" class="shorts-panel">
+      <div class="short-frame">
+        <iframe
+          id="short-iframe"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div id="short-label" class="status">Paste a Shorts link in the search bar or tap Next</div>
+      <div class="short-controls">
+        <button type="button" class="tab-btn" onclick="stepShort(-1)">↑ Prev</button>
+        <button type="button" class="tab-btn active" onclick="stepShort(1)">↓ Next</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var ENDPOINTS = [
+      { kind: "invidious", url: "https://inv.nadeko.net" },
+      { kind: "invidious", url: "https://yewtu.be" },
+      { kind: "invidious", url: "https://invidious.nerdvpn.de" },
+      { kind: "invidious", url: "https://invidious.privacydev.net" },
+      { kind: "piped", url: "https://pipedapi.kavin.rocks" },
+      { kind: "piped", url: "https://pipedapi.tokhmi.xyz" }
+    ];
+
+    var activeItem = null;
+    var useStandard = false;
+    var shortList = [];
+    var shortPos = 0;
+
+    window.onload = function () {
+      runQuery("trending");
+    };
+
+    function switchMode(mode) {
+      var isShorts = mode === "shorts";
+      document.getElementById("videos-mode").style.display = isShorts ? "none" : "block";
+      document.getElementById("shorts-mode").className = isShorts ? "shorts-panel active" : "shorts-panel";
+      document.getElementById("btn-v").className = isShorts ? "tab-btn" : "tab-btn active";
+      document.getElementById("btn-s").className = isShorts ? "tab-btn active" : "tab-btn";
+      if (isShorts) {
+        document.getElementById("player-frame").src = "";
+        if (shortList.length > 0) showShortAt(shortPos);
+      } else {
+        document.getElementById("short-iframe").src = "";
+      }
+    }
+
+    function parseId(text) {
+      var s = (text || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      var m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function quickTopic(btn, topic) {
+      var chips = document.querySelectorAll(".chip");
+      for (var i = 0; i < chips.length; i++) chips[i].className = "chip";
+      if (btn) btn.className = "chip active";
+      runQuery(topic);
+    }
+
+    function doSearch() {
+      var val = document.getElementById("q").value.trim();
+      if (!val) return;
+      var id = parseId(val);
+      if (id) {
+        if (val.indexOf("/shorts/") !== -1) {
+          shortList.unshift({ id: id, title: "YouTube Short", author: "YouTube" });
+          shortPos = 0;
+          switchMode("shorts");
+          showShortAt(0);
+        } else {
+          playItem({ id: id, title: "Loaded Video", author: "YouTube" });
+        }
+        return;
+      }
+      switchMode("videos");
+      runQuery(val);
+    }
+
+    async function fetchFromMirrors(query) {
+      for (var i = 0; i < ENDPOINTS.length; i++) {
+        var ep = ENDPOINTS[i];
+        try {
+          var target = ep.kind === "piped"
+            ? ep.url + "/search?q=" + encodeURIComponent(query) + "&filter=videos"
+            : ep.url + "/api/v1/search?q=" + encodeURIComponent(query) + "&type=video";
+          var resp = await fetch(target);
+          if (!resp.ok) continue;
+          var data = await resp.json();
+          var out = [];
+          if (ep.kind === "piped" && data && data.items && data.items.length) {
+            for (var j = 0; j < data.items.length; j++) {
+              var it = data.items[j];
+              if (it.url && it.url.indexOf("v=") !== -1) {
+                var vid = it.url.split("v=")[1].substring(0, 11);
+                out.push({
+                  id: vid,
+                  title: it.title || "Video",
+                  author: it.uploaderName || "YouTube",
+                  thumb: "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg"
+                });
+              }
+            }
+          } else if (ep.kind === "invidious" && Array.isArray(data) && data.length) {
+            for (var k = 0; k < data.length; k++) {
+              var v = data[k];
+              if (v.videoId) {
+                out.push({
+                  id: v.videoId,
+                  title: v.title || "Video",
+                  author: v.author || "YouTube",
+                  thumb: "https://i.ytimg.com/vi/" + v.videoId + "/hqdefault.jpg"
+                });
+              }
+            }
+          }
+          if (out.length > 0) return out;
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    async function runQuery(query) {
+      var statusEl = document.getElementById("status");
+      var gridEl = document.getElementById("grid");
+      statusEl.textContent = 'Searching "' + query + '"...';
+      gridEl.innerHTML = "";
+
+      var items = await fetchFromMirrors(query);
+      if (!items.length) {
+        statusEl.textContent = "No search results from mirrors right now — paste a YouTube link or ID above.";
+        return;
+      }
+
+      statusEl.textContent = 'Results for "' + query + '" (' + items.length + ")";
+      for (var i = 0; i < items.length; i++) {
+        (function (item) {
+          var card = document.createElement("div");
+          card.className = "card";
+          card.onclick = function () { playItem(item); };
+          card.innerHTML =
+            '<div class="thumb"><img src="' + item.thumb + '" alt="" loading="lazy" /></div>' +
+            '<div class="card-title">' + escapeText(item.title) + "</div>" +
+            '<div class="card-sub">' + escapeText(item.author) + "</div>";
+          gridEl.appendChild(card);
+        })(items[i]);
+      }
+    }
+
+    function playItem(item) {
+      activeItem = item;
+      var host = useStandard ? "www.youtube.com" : "www.youtube-nocookie.com";
+      document.getElementById("player-frame").src = "https://" + host + "/embed/" + item.id + "?autoplay=1&rel=0";
+      document.getElementById("p-title").textContent = item.title;
+      document.getElementById("p-author").textContent = item.author;
+      document.getElementById("player-panel").className = "player-panel active";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleHost() {
+      if (!activeItem) return;
+      useStandard = !useStandard;
+      playItem(activeItem);
+    }
+
+    function closePlayer() {
+      document.getElementById("player-frame").src = "";
+      document.getElementById("player-panel").className = "player-panel";
+      activeItem = null;
+    }
+
+    function showShortAt(idx) {
+      if (!shortList.length) return;
+      shortPos = (idx + shortList.length) % shortList.length;
+      var item = shortList[shortPos];
+      var host = useStandard ? "www.youtube.com" : "www.youtube-nocookie.com";
+      document.getElementById("short-iframe").src =
+        "https://" + host + "/embed/" + item.id + "?autoplay=1&loop=1&playlist=" + item.id + "&rel=0";
+      document.getElementById("short-label").textContent =
+        item.title + " (" + (shortPos + 1) + "/" + shortList.length + ")";
+    }
+
+    function stepShort(delta) {
+      if (!shortList.length) return;
+      showShortAt(shortPos + delta);
+    }
+
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+  </script>
+</body>
+</html>
