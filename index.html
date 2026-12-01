@@ -112,15 +112,17 @@
       max-width: 1440px;
     }
 
-    .search-wrap {
-      max-width: 720px;
-      margin: 0 auto 16px;
+    .launcher-wrap {
+      max-width: 760px;
+      margin: 0 auto 22px;
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .search-input-box {
+    .input-box {
       flex: 1;
+      min-width: 240px;
       display: flex;
       align-items: center;
       background: var(--surface);
@@ -130,17 +132,17 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-input-box:focus-within {
+    .input-box:focus-within {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(255, 46, 76, 0.15);
     }
 
-    .search-input-box input {
+    .input-box input {
       width: 100%;
       background: transparent;
       border: none;
       color: var(--text);
-      padding: 12px 8px;
+      padding: 12px 6px;
       font-size: 0.95rem;
       outline: none;
     }
@@ -149,63 +151,55 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       display: none;
       padding: 4px;
     }
 
-    .go-btn {
+    .btn-primary {
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 14px;
-      padding: 0 22px;
+      padding: 12px 20px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.2s;
     }
 
-    .go-btn:active {
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
       transform: scale(0.97);
     }
 
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-      scrollbar-width: none;
-    }
-
-    .chips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .chip:hover, .chip.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+    .toast {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b8afff;
+      margin: -12px auto 18px;
+      min-height: 20px;
     }
 
     .player-section {
       display: none;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -245,14 +239,14 @@
     }
 
     .player-meta h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.35;
       margin-bottom: 4px;
     }
 
     .player-meta p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -266,7 +260,7 @@
       background: var(--surface-hover);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -276,6 +270,11 @@
 
     .action-btn:hover {
       background: #252536;
+    }
+
+    .action-btn.saved {
+      border-color: var(--secondary);
+      color: #b8afff;
     }
 
     .section-header {
@@ -288,12 +287,22 @@
     .section-header h3 {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .section-header span {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
     }
 
     .grid {
@@ -303,6 +312,7 @@
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -321,7 +331,6 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #050508;
-      overflow: hidden;
     }
 
     .thumb-wrap img {
@@ -331,16 +340,37 @@
       display: block;
     }
 
-    .duration-badge {
+    .type-badge {
       position: absolute;
       bottom: 8px;
-      right: 8px;
+      left: 8px;
       background: rgba(0, 0, 0, 0.82);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
+    }
+
+    .remove-card-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(9, 9, 13, 0.82);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-card-btn:hover {
+      background: var(--accent);
     }
 
     .card-body {
@@ -351,7 +381,7 @@
       font-size: 0.94rem;
       font-weight: 600;
       line-height: 1.35;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -363,41 +393,30 @@
       color: var(--muted);
     }
 
-    .history-wrap {
-      margin-top: 34px;
-      display: none;
-    }
-
-    .history-wrap.visible {
-      display: block;
-    }
-
-    /* SHORTS VIEW */
     .shorts-view {
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .shorts-view.active {
       display: flex;
     }
 
-    .shorts-top-bar {
+    .shorts-bar {
       display: flex;
       gap: 8px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
     }
 
-    .shorts-top-bar input {
+    .shorts-bar input {
       flex: 1;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       font-size: 0.9rem;
       outline: none;
@@ -416,14 +435,17 @@
       position: relative;
       width: 100%;
       max-width: 350px;
-      height: 72vh;
-      max-height: 640px;
-      min-height: 460px;
+      height: 70vh;
+      max-height: 620px;
+      min-height: 450px;
       background: #000;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .short-card iframe {
@@ -432,21 +454,28 @@
       border: none;
     }
 
+    .short-placeholder {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     .short-overlay {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       padding: 28px 16px 16px;
-      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
       pointer-events: none;
     }
 
     .short-overlay h4 {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       margin-bottom: 4px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     }
 
     .short-overlay p {
@@ -480,10 +509,6 @@
       background: var(--surface-hover);
     }
 
-    .circle-btn:active {
-      transform: scale(0.92);
-    }
-
     @media (max-width: 520px) {
       .shorts-stage {
         flex-direction: column;
@@ -504,7 +529,7 @@
 <body>
 
   <header>
-    <div class="brand" onclick="resetHome()">
+    <div class="brand" onclick="setTab('videos')">
       <div class="brand-icon">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </div>
@@ -519,28 +544,21 @@
 
   <main id="main-container">
     <div id="videos-view">
-      <div class="search-wrap">
-        <div class="search-input-box">
+      <div class="launcher-wrap">
+        <div class="input-box">
           <input
             type="text"
-            id="search-input"
-            placeholder="Search videos or paste a YouTube / Shorts link..."
+            id="link-input"
+            placeholder="Paste a YouTube link, Shorts link, or 11-char Video ID..."
             oninput="toggleClearBtn()"
-            onkeydown="if(event.key === 'Enter') runSearch()"
+            onkeydown="if(event.key === 'Enter') handleLaunch(false)"
           />
-          <button class="clear-btn" id="clear-btn" onclick="clearSearch()">✕</button>
+          <button class="clear-btn" id="clear-btn" onclick="clearInput()">✕</button>
         </div>
-        <button class="go-btn" onclick="runSearch()">Search</button>
+        <button class="btn-primary" onclick="handleLaunch(false)">Play</button>
+        <button class="btn-secondary" onclick="handleLaunch(true)">+ Save</button>
       </div>
-
-      <div class="chips" id="category-chips">
-        <button class="chip active" onclick="selectCategory(this, 'trending videos')">Trending</button>
-        <button class="chip" onclick="selectCategory(this, 'gaming highlights')">Gaming</button>
-        <button class="chip" onclick="selectCategory(this, 'music hits')">Music</button>
-        <button class="chip" onclick="selectCategory(this, 'sports highlights')">Sports</button>
-        <button class="chip" onclick="selectCategory(this, 'tech reviews')">Tech</button>
-        <button class="chip" onclick="selectCategory(this, 'funny videos')">Comedy</button>
-      </div>
+      <div class="toast" id="toast-msg"></div>
 
       <section class="player-section" id="player-section">
         <div class="video-box">
@@ -556,6 +574,7 @@
             <p id="player-author">Channel Name</p>
           </div>
           <div class="player-actions">
+            <button class="action-btn" id="save-current-btn" onclick="toggleSaveCurrent()">+ Save to Queue</button>
             <button class="action-btn" onclick="switchEmbedDomain()">Switch Player</button>
             <button class="action-btn" onclick="toggleTheater()">Theater Mode</button>
             <button class="action-btn" onclick="closePlayer()">Close</button>
@@ -564,279 +583,145 @@
       </section>
 
       <div class="section-header">
-        <h3 id="results-heading">Trending Now</h3>
-        <span id="results-status">Loading...</span>
+        <h3>Saved Videos & Shorts</h3>
+        <span id="saved-count">0 items</span>
       </div>
-      <div class="grid" id="results-grid"></div>
-
-      <div class="history-wrap" id="history-wrap">
-        <div class="section-header">
-          <h3>Recently Watched</h3>
-          <button class="action-btn" onclick="clearHistory()">Clear</button>
-        </div>
-        <div class="grid" id="history-grid"></div>
-      </div>
+      <div id="saved-container"></div>
     </div>
 
     <div id="shorts-view" class="shorts-view">
-      <div class="shorts-top-bar">
+      <div class="shorts-bar">
         <input
           type="text"
-          id="shorts-query"
-          placeholder="Shorts topic or paste a Shorts link..."
-          onkeydown="if(event.key === 'Enter') fetchShorts()"
+          id="shorts-input"
+          placeholder="Paste a YouTube Shorts link or Video ID..."
+          onkeydown="if(event.key === 'Enter') addShortFromInput()"
         />
-        <button class="go-btn" onclick="fetchShorts()">Load</button>
+        <button class="btn-primary" onclick="addShortFromInput()">Add</button>
       </div>
 
-      <div class="shorts-stage" id="shorts-stage">
+      <div class="shorts-stage">
         <div class="short-card" id="short-card">
+          <div class="short-placeholder" id="short-placeholder">
+            No Shorts in your queue yet.<br />Paste any YouTube Shorts URL above to play and save it here.
+          </div>
           <iframe
             id="shorts-iframe"
+            style="display:none;"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
-          <div class="short-overlay">
-            <h4 id="short-title">Loading Shorts...</h4>
-            <p id="short-meta">Swipe or tap Next</p>
+          <div class="short-overlay" id="short-overlay" style="display:none;">
+            <h4 id="short-title">Short</h4>
+            <p id="short-meta">1 / 1</p>
           </div>
         </div>
 
         <div class="shorts-side-nav">
           <button class="circle-btn" onclick="stepShort(-1)" title="Previous Short">↑</button>
           <button class="circle-btn" onclick="stepShort(1)" title="Next Short">↓</button>
+          <button class="circle-btn" onclick="removeCurrentShort()" title="Remove Short">✕</button>
         </div>
       </div>
     </div>
   </main>
 
   <script>
-    const APIS = [
-      { type: "invidious", base: "https://inv.nadeko.net" },
-      { type: "invidious", base: "https://yewtu.be" },
-      { type: "invidious", base: "https://invidious.nerdvpn.de" },
-      { type: "invidious", base: "https://invidious.tiekoetter.com" },
-      { type: "invidious", base: "https://yt.artemislena.eu" },
-      { type: "invidious", base: "https://invidious.privacydev.net" },
-      { type: "invidious", base: "https://iv.melmac.space" },
-      { type: "invidious", base: "https://inv.tux.pizza" },
-      { type: "invidious", base: "https://invidious.protokolla.fi" },
-      { type: "invidious", base: "https://invidious.private.coffee" },
-      { type: "invidious", base: "https://yt.drgnz.club" },
-      { type: "invidious", base: "https://invidious.jing.rocks" },
-      { type: "invidious", base: "https://invidious.reallyaweso.me" },
-      { type: "invidious", base: "https://invidious.materialio.us" },
-      { type: "piped", base: "https://pipedapi.kavin.rocks" },
-      { type: "piped", base: "https://pipedapi.tokhmi.xyz" },
-      { type: "piped", base: "https://pipedapi.leptons.xyz" },
-      { type: "piped", base: "https://api.piped.yt" },
-      { type: "piped", base: "https://pipedapi.drgns.space" },
-      { type: "piped", base: "https://api.piped.private.coffee" }
-    ];
-
-    // Real short-form clip IDs for fallback when live search APIs block requests
-    const FALLBACK_SHORTS = [
-      { id: "9bZkp7q19f0", title: "GANGNAM STYLE (Short Clip)", author: "officialpsy" },
-      { id: "kJQP7kiw5Fk", title: "Despacito (Short Clip)", author: "Luis Fonsi" },
-      { id: "RgKAFK5djSk", title: "See You Again (Short Clip)", author: "Wiz Khalifa" },
-      { id: "JGwWNGJdvx8", title: "Shape of You (Short Clip)", author: "Ed Sheeran" },
-      { id: "fJ9rUzIMcZQ", title: "Bohemian Rhapsody (Short Clip)", author: "Queen Official" }
-    ];
-
+    const STORAGE_KEY = "novastream_saved_v3";
     let currentVideo = null;
     let useStandardEmbed = false;
-    let shortsQueue = [];
     let shortIdx = 0;
     let touchStartY = 0;
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderHistory();
-      searchAndRender("trending videos", "Trending Now");
+      renderSavedGrid();
     });
 
-    function setTab(tab) {
-      const isShorts = tab === "shorts";
-      document.getElementById("videos-view").style.display = isShorts ? "none" : "block";
-      document.getElementById("shorts-view").classList.toggle("active", isShorts);
-      document.getElementById("btn-videos").classList.toggle("active", !isShorts);
-      document.getElementById("btn-shorts").classList.toggle("active", isShorts);
-
-      if (isShorts) {
-        document.getElementById("main-iframe").src = "";
-        if (shortsQueue.length === 0) fetchShorts();
-      } else {
-        document.getElementById("shorts-iframe").src = "";
+    function getSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
       }
     }
 
-    function resetHome() {
-      setTab("videos");
-      closePlayer();
-      document.getElementById("search-input").value = "";
-      toggleClearBtn();
-      const firstChip = document.querySelector(".chip");
-      selectCategory(firstChip, "trending videos");
+    function setSaved(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderSavedGrid();
+      updateSaveButton();
     }
 
-    function toggleClearBtn() {
-      const val = document.getElementById("search-input").value;
-      document.getElementById("clear-btn").style.display = val ? "block" : "none";
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = msg;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.textContent = ""; }, 3500);
     }
 
-    function clearSearch() {
-      const input = document.getElementById("search-input");
+    function extractVideo(raw) {
+      const s = raw.trim();
+      if (!s) return null;
+      const isShort = s.includes("/shorts/");
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) {
+        return { id: s, isShort: false };
+      }
+      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? { id: m[1], isShort } : null;
+    }
+
+    async function fetchVideoMeta(id) {
+      try {
+        const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+        if (res.ok) {
+          const data = await res.json();
+          return { title: data.title, author: data.author_name };
+        }
+      } catch {}
+      return { title: `Video (${id})`, author: "YouTube" };
+    }
+
+    async function handleLaunch(saveOnly) {
+      const input = document.getElementById("link-input");
+      const parsed = extractVideo(input.value);
+      if (!parsed) {
+        showToast("Paste a valid YouTube URL, Shorts link, or 11-character Video ID.");
+        return;
+      }
+
+      const meta = await fetchVideoMeta(parsed.id);
+      const item = {
+        id: parsed.id,
+        title: meta.title,
+        author: meta.author,
+        isShort: parsed.isShort,
+        thumb: `https://i.ytimg.com/vi/${parsed.id}/hqdefault.jpg`
+      };
+
+      const existing = getSaved();
+      if (!existing.some(x => x.id === item.id)) {
+        setSaved([item, ...existing]);
+      }
+
       input.value = "";
       toggleClearBtn();
-      input.focus();
-    }
 
-    function selectCategory(el, query) {
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      if (el) el.classList.add("active");
-      searchAndRender(query, el ? el.textContent : "Results");
-    }
-
-    function extractId(str) {
-      const s = str.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
-
-    function formatDuration(sec) {
-      if (!sec || sec <= 0) return "";
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      return `${m}:${String(s).padStart(2, "0")}`;
-    }
-
-    async function fetchSearch(query, shortsOnly = false) {
-      for (const api of APIS) {
-        try {
-          const url = api.type === "piped"
-            ? `${api.base}/search?q=${encodeURIComponent(query)}&filter=videos`
-            : `${api.base}/api/v1/search?q=${encodeURIComponent(query)}&type=video`;
-
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 3500);
-          const res = await fetch(url, { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!res.ok) continue;
-
-          const data = await res.json();
-          if (api.type === "piped" && Array.isArray(data.items) && data.items.length > 0) {
-            let mapped = data.items
-              .filter(i => i.url && i.url.includes("v="))
-              .map(i => {
-                const id = i.url.split("v=")[1].substring(0, 11);
-                const secs = Number(i.duration || 0);
-                const isShort = i.url.includes("/shorts/") || (secs > 0 && secs <= 65);
-                return {
-                  id,
-                  title: i.title,
-                  author: i.uploaderName || "Creator",
-                  secs,
-                  isShort,
-                  duration: formatDuration(secs),
-                  thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-                };
-              });
-            if (shortsOnly) {
-              const onlyS = mapped.filter(x => x.isShort);
-              if (onlyS.length > 0) mapped = onlyS;
-            }
-            if (mapped.length > 0) return mapped;
-          }
-          if (api.type === "invidious" && Array.isArray(data) && data.length > 0) {
-            let mapped = data
-              .filter(i => i.videoId)
-              .map(i => {
-                const secs = Number(i.lengthSeconds || 0);
-                const isShort = secs > 0 && secs <= 65;
-                return {
-                  id: i.videoId,
-                  title: i.title,
-                  author: i.author || "Creator",
-                  secs,
-                  isShort,
-                  duration: formatDuration(secs),
-                  thumb: `https://i.ytimg.com/vi/${i.videoId}/hqdefault.jpg`
-                };
-              });
-            if (shortsOnly) {
-              const onlyS = mapped.filter(x => x.isShort);
-              if (onlyS.length > 0) mapped = onlyS;
-            }
-            if (mapped.length > 0) return mapped;
-          }
-        } catch (e) {}
-      }
-      return [];
-    }
-
-    function runSearch() {
-      const q = document.getElementById("search-input").value.trim();
-      if (!q) return;
-
-      const directId = extractId(q);
-      if (directId) {
-        if (q.includes("/shorts/")) {
-          setTab("shorts");
-          shortsQueue = [{ id: directId, title: "YouTube Short", author: "YouTube" }, ...FALLBACK_SHORTS];
-          shortIdx = 0;
-          showShort();
-          return;
-        }
-        openPlayer({
-          id: directId,
-          title: "Direct Video",
-          author: "YouTube",
-          thumb: `https://i.ytimg.com/vi/${directId}/hqdefault.jpg`
-        }, true);
+      if (saveOnly) {
+        showToast(`Saved "${item.title}" to your queue.`);
         return;
       }
 
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      searchAndRender(q, `Results for "${q}"`);
-    }
-
-    async function searchAndRender(query, heading) {
-      const grid = document.getElementById("results-grid");
-      const status = document.getElementById("results-status");
-      document.getElementById("results-heading").textContent = heading;
-      status.textContent = "Searching...";
-      grid.innerHTML = "";
-
-      const items = await fetchSearch(query, false);
-      if (items.length === 0) {
-        status.textContent = "Live search mirrors are blocked right now — paste any YouTube link or ID above to play.";
-        return;
+      if (item.isShort) {
+        setTab("shorts");
+        const shorts = getShortsList();
+        const idx = shorts.findIndex(x => x.id === item.id);
+        shortIdx = idx >= 0 ? idx : 0;
+        renderShortPlayer();
+      } else {
+        openPlayer(item);
       }
-
-      status.textContent = `${items.length} videos`;
-      items.forEach(item => grid.appendChild(buildCard(item)));
     }
 
-    function buildCard(item) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.onclick = () => openPlayer(item, false);
-      card.innerHTML = `
-        <div class="thumb-wrap">
-          <img src="${item.thumb}" alt="" loading="lazy" />
-          ${item.duration ? `<span class="duration-badge">${item.duration}</span>` : ""}
-        </div>
-        <div class="card-body">
-          <div class="card-title">${esc(item.title)}</div>
-          <div class="card-sub">${esc(item.author)}</div>
-        </div>
-      `;
-      return card;
-    }
-
-    async function openPlayer(item, fetchMeta) {
+    function openPlayer(item) {
       currentVideo = item;
       const section = document.getElementById("player-section");
       const frame = document.getElementById("main-iframe");
@@ -846,28 +731,32 @@
       document.getElementById("player-title").textContent = item.title;
       document.getElementById("player-author").textContent = item.author;
       section.classList.add("visible");
+      updateSaveButton();
       section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
-      if (fetchMeta) {
-        try {
-          const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${item.id}&format=json`);
-          if (r.ok) {
-            const d = await r.json();
-            item.title = d.title;
-            item.author = d.author_name;
-            document.getElementById("player-title").textContent = d.title;
-            document.getElementById("player-author").textContent = d.author_name;
-          }
-        } catch (e) {}
+    function toggleSaveCurrent() {
+      if (!currentVideo) return;
+      const list = getSaved();
+      if (list.some(x => x.id === currentVideo.id)) {
+        setSaved(list.filter(x => x.id !== currentVideo.id));
+      } else {
+        setSaved([currentVideo, ...list]);
       }
+    }
 
-      saveHistory(item);
+    function updateSaveButton() {
+      const btn = document.getElementById("save-current-btn");
+      if (!currentVideo) return;
+      const saved = getSaved().some(x => x.id === currentVideo.id);
+      btn.textContent = saved ? "✓ Saved" : "+ Save to Queue";
+      btn.classList.toggle("saved", saved);
     }
 
     function switchEmbedDomain() {
       if (!currentVideo) return;
       useStandardEmbed = !useStandardEmbed;
-      openPlayer(currentVideo, false);
+      openPlayer(currentVideo);
     }
 
     function toggleTheater() {
@@ -880,66 +769,152 @@
       currentVideo = null;
     }
 
-    function saveHistory(item) {
-      let list = JSON.parse(localStorage.getItem("nova_history") || "[]");
-      list = list.filter(x => x.id !== item.id);
-      list.unshift(item);
-      list = list.slice(0, 8);
-      localStorage.setItem("nova_history", JSON.stringify(list));
-      renderHistory();
+    function removeItem(id, e) {
+      e.stopPropagation();
+      setSaved(getSaved().filter(x => x.id !== id));
     }
 
-    function renderHistory() {
-      const list = JSON.parse(localStorage.getItem("nova_history") || "[]");
-      const wrap = document.getElementById("history-wrap");
-      const grid = document.getElementById("history-grid");
+    function renderSavedGrid() {
+      const list = getSaved();
+      const container = document.getElementById("saved-container");
+      document.getElementById("saved-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+
       if (list.length === 0) {
-        wrap.classList.remove("visible");
-        return;
-      }
-      wrap.classList.add("visible");
-      grid.innerHTML = "";
-      list.forEach(item => grid.appendChild(buildCard(item)));
-    }
-
-    function clearHistory() {
-      localStorage.removeItem("nova_history");
-      renderHistory();
-    }
-
-    async function fetchShorts() {
-      const raw = document.getElementById("shorts-query").value.trim();
-      const directId = extractId(raw);
-      if (directId) {
-        shortsQueue = [{ id: directId, title: "Loaded Short", author: "YouTube" }, ...FALLBACK_SHORTS];
-        shortIdx = 0;
-        showShort();
+        container.innerHTML = `<div class="empty-state">Your queue is empty.<br />Paste any YouTube or Shorts link above and tap <strong>Play</strong> or <strong>+ Save</strong> to build your personal list.</div>`;
         return;
       }
 
-      const topic = raw || "viral shorts";
-      document.getElementById("short-title").textContent = "Loading Shorts...";
-      document.getElementById("short-meta").textContent = "";
+      const grid = document.createElement("div");
+      grid.className = "grid";
 
-      const res = await fetchSearch(`${topic} shorts`, true);
-      shortsQueue = res.length > 0 ? res : FALLBACK_SHORTS;
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => {
+          if (item.isShort) {
+            setTab("shorts");
+            const shorts = getShortsList();
+            shortIdx = Math.max(0, shorts.findIndex(x => x.id === item.id));
+            renderShortPlayer();
+          } else {
+            openPlayer(item);
+          }
+        };
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${item.thumb}" alt="" loading="lazy" />
+            <span class="type-badge">${item.isShort ? "SHORT" : "VIDEO"}</span>
+            <button class="remove-card-btn" title="Remove">✕</button>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${esc(item.title)}</div>
+            <div class="card-sub">${esc(item.author)}</div>
+          </div>
+        `;
+        card.querySelector(".remove-card-btn").onclick = e => removeItem(item.id, e);
+        grid.appendChild(card);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(grid);
+    }
+
+    function setTab(tab) {
+      const isShorts = tab === "shorts";
+      document.getElementById("videos-view").style.display = isShorts ? "none" : "block";
+      document.getElementById("shorts-view").classList.toggle("active", isShorts);
+      document.getElementById("btn-videos").classList.toggle("active", !isShorts);
+      document.getElementById("btn-shorts").classList.toggle("active", isShorts);
+
+      if (isShorts) {
+        document.getElementById("main-iframe").src = "";
+        renderShortPlayer();
+      } else {
+        document.getElementById("shorts-iframe").src = "";
+      }
+    }
+
+    function getShortsList() {
+      const all = getSaved();
+      const onlyShorts = all.filter(x => x.isShort);
+      return onlyShorts.length > 0 ? onlyShorts : all;
+    }
+
+    async function addShortFromInput() {
+      const input = document.getElementById("shorts-input");
+      const parsed = extractVideo(input.value);
+      if (!parsed) {
+        showToast("Paste a valid YouTube Shorts link or 11-character Video ID.");
+        return;
+      }
+
+      const meta = await fetchVideoMeta(parsed.id);
+      const item = {
+        id: parsed.id,
+        title: meta.title,
+        author: meta.author,
+        isShort: true,
+        thumb: `https://i.ytimg.com/vi/${parsed.id}/hqdefault.jpg`
+      };
+
+      const existing = getSaved().filter(x => x.id !== item.id);
+      setSaved([item, ...existing]);
+      input.value = "";
       shortIdx = 0;
-      showShort();
+      renderShortPlayer();
     }
 
-    function showShort() {
-      const item = shortsQueue[shortIdx];
-      if (!item) return;
-      document.getElementById("shorts-iframe").src =
-        `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&loop=1&playlist=${item.id}&rel=0`;
+    function renderShortPlayer() {
+      const list = getShortsList();
+      const frame = document.getElementById("shorts-iframe");
+      const placeholder = document.getElementById("short-placeholder");
+      const overlay = document.getElementById("short-overlay");
+
+      if (list.length === 0) {
+        frame.src = "";
+        frame.style.display = "none";
+        overlay.style.display = "none";
+        placeholder.style.display = "block";
+        return;
+      }
+
+      if (shortIdx >= list.length) shortIdx = 0;
+      const item = list[shortIdx];
+      const domain = useStandardEmbed ? "www.youtube.com" : "www.youtube-nocookie.com";
+
+      placeholder.style.display = "none";
+      frame.style.display = "block";
+      overlay.style.display = "block";
+      frame.src = `https://${domain}/embed/${item.id}?autoplay=1&loop=1&playlist=${item.id}&rel=0`;
       document.getElementById("short-title").textContent = item.title;
-      document.getElementById("short-meta").textContent = `${item.author} • ${shortIdx + 1} / ${shortsQueue.length}`;
+      document.getElementById("short-meta").textContent = `${item.author} • ${shortIdx + 1} / ${list.length}`;
     }
 
     function stepShort(dir) {
-      if (shortsQueue.length === 0) return;
-      shortIdx = (shortIdx + dir + shortsQueue.length) % shortsQueue.length;
-      showShort();
+      const list = getShortsList();
+      if (list.length === 0) return;
+      shortIdx = (shortIdx + dir + list.length) % list.length;
+      renderShortPlayer();
+    }
+
+    function removeCurrentShort() {
+      const list = getShortsList();
+      if (list.length === 0) return;
+      const target = list[shortIdx];
+      setSaved(getSaved().filter(x => x.id !== target.id));
+      renderShortPlayer();
+    }
+
+    function toggleClearBtn() {
+      const val = document.getElementById("link-input").value;
+      document.getElementById("clear-btn").style.display = val ? "block" : "none";
+    }
+
+    function clearInput() {
+      const input = document.getElementById("link-input");
+      input.value = "";
+      toggleClearBtn();
+      input.focus();
     }
 
     const shortCard = document.getElementById("short-card");
